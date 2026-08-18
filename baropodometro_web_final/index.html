@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baropodómetro | Análisis plantar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">MONITOREO EN TIEMPO REAL</div>
+      <h1>Análisis plantar</h1>
+    </div>
+    <div class="top-actions">
+      <div class="system-status"><span></span>SISTEMA ACTIVO</div>
+      <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+      <div class="avatar">JT</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="title-row">
+      <div>
+        <h2>Mapa de presión plantar</h2>
+        <p>Visualización de los 32 sensores de la plantilla inteligente.</p>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn primary">▶ Iniciar análisis</button>
+        <button id="stopBtn" class="btn secondary" disabled>■ Detener</button>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric-card">
+        <span>Presión máxima</span>
+        <strong id="maxPressure">0.0 <small>kPa</small></strong>
+        <p>Sensor con mayor carga</p>
+      </article>
+      <article class="metric-card">
+        <span>Presión promedio</span>
+        <strong id="avgPressure">0.0 <small>kPa</small></strong>
+        <p>Promedio de sensores activos</p>
+      </article>
+      <article class="metric-card">
+        <span>Pie izquierdo</span>
+        <strong id="leftPercent">50 <small>%</small></strong>
+        <p>Distribución de carga</p>
+      </article>
+      <article class="metric-card">
+        <span>Pie derecho</span>
+        <strong id="rightPercent">50 <small>%</small></strong>
+        <p>Distribución de carga</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="pressure-card">
+        <div class="card-heading">
+          <div>
+            <h2>Distribución de presión</h2>
+            <p>32 puntos de medición · actualización en vivo</p>
+          </div>
+          <div class="legend">
+            <span><i class="green"></i>Baja</span>
+            <span><i class="yellow"></i>Media</span>
+            <span><i class="orange"></i>Alta</span>
+            <span><i class="red"></i>Muy alta</span>
+          </div>
+        </div>
+
+        <div class="feet-stage">
+          <div class="foot-column">
+            <h3>PIE IZQUIERDO</h3>
+            <svg class="foot-svg" viewBox="0 0 330 720" role="img" aria-label="Pie izquierdo con 16 sensores">
+              <path class="foot-outline" d="M165 12 C101 13 65 82 52 145 C42 195 47 246 34 300 C24 346 26 400 36 452 C44 493 42 541 47 588 C52 641 79 693 126 708 C145 715 185 715 204 708 C251 693 278 641 283 588 C288 541 286 493 294 452 C304 400 306 346 296 300 C283 246 288 195 278 145 C265 82 229 13 165 12 Z"/>
+              <!-- 16 sensors: 2 + 3 + 3 + 3 + 3 + 2 -->
+              <g class="sensors" data-foot="left">
+                <rect data-index="0" x="104" y="72" width="38" height="70" rx="19"/>
+                <rect data-index="1" x="188" y="72" width="38" height="70" rx="19"/>
+                <rect data-index="2" x="70" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="3" x="146" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="4" x="222" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="5" x="62" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="6" x="146" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="7" x="230" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="8" x="64" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="9" x="146" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="10" x="228" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="11" x="75" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="12" x="146" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="13" x="217" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="14" x="108" y="584" width="38" height="70" rx="19"/>
+                <rect data-index="15" x="184" y="584" width="38" height="70" rx="19"/>
+              </g>
+              <g class="reference-points">
+                <circle cx="105" cy="357" r="6"/><circle cx="165" cy="357" r="6"/><circle cx="225" cy="357" r="6"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="foot-column">
+            <h3>PIE DERECHO</h3>
+            <svg class="foot-svg" viewBox="0 0 330 720" role="img" aria-label="Pie derecho con 16 sensores">
+              <path class="foot-outline" d="M165 12 C101 13 65 82 52 145 C42 195 47 246 34 300 C24 346 26 400 36 452 C44 493 42 541 47 588 C52 641 79 693 126 708 C145 715 185 715 204 708 C251 693 278 641 283 588 C288 541 286 493 294 452 C304 400 306 346 296 300 C283 246 288 195 278 145 C265 82 229 13 165 12 Z"/>
+              <g class="sensors" data-foot="right">
+                <rect data-index="16" x="104" y="72" width="38" height="70" rx="19"/>
+                <rect data-index="17" x="188" y="72" width="38" height="70" rx="19"/>
+                <rect data-index="18" x="70" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="19" x="146" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="20" x="222" y="172" width="38" height="70" rx="19"/>
+                <rect data-index="21" x="62" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="22" x="146" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="23" x="230" y="273" width="38" height="70" rx="19"/>
+                <rect data-index="24" x="64" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="25" x="146" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="26" x="228" y="374" width="38" height="70" rx="19"/>
+                <rect data-index="27" x="75" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="28" x="146" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="29" x="217" y="475" width="38" height="70" rx="19"/>
+                <rect data-index="30" x="108" y="584" width="38" height="70" rx="19"/>
+                <rect data-index="31" x="184" y="584" width="38" height="70" rx="19"/>
+              </g>
+              <g class="reference-points">
+                <circle cx="105" cy="357" r="6"/><circle cx="165" cy="357" r="6"/><circle cx="225" cy="357" r="6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-column">
+        <article class="side-card">
+          <div class="side-title">
+            <div>
+              <h2>Estado de sensores</h2>
+              <p id="activeText">0 / 32 activos</p>
+            </div>
+            <span class="online">ONLINE</span>
+          </div>
+          <div class="progress"><span id="progress"></span></div>
+          <div class="sensor-grid" id="sensorGrid"></div>
+        </article>
+
+        <article class="side-card balance-card">
+          <h2>Balance plantar</h2>
+          <p>Distribución de carga</p>
+          <div class="balance-bar">
+            <span id="leftBar"></span><span id="rightBar"></span>
+          </div>
+          <div class="balance-values">
+            <div><strong id="leftBalance">50%</strong><span>Izquierdo</span></div>
+            <div><strong id="rightBalance">50%</strong><span>Derecho</span></div>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
